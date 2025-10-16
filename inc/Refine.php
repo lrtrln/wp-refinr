@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class Optimize
+ * Class Refine
  *
  * This class provides a set of optimization options for WordPress.
  *

@@ -3,7 +3,7 @@
 /*
 Plugin Name:  Wp Refinr
 Plugin URI:   https://lrtrln.fr
-Description:  Application core for custom CPT, config, menus, tax, etc.
+Description:  Refine is a must-use plugin that centralises a large collection of WordPress cleanup and hardening tweaks.
 Version:      1.0.0
 Author URI:   https://lrtrln.fr
 Text Domain:  lrtrln
