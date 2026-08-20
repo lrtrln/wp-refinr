@@ -30,7 +30,7 @@ if (is_dir($incDir)) {
     }
 }
 
-// Bootstrap the plugin by instantiating the main Cleanity service once.
+// Bootstrap the plugin by instantiating the main Refine service once.
 if (function_exists('add_action')) {
     add_action('plugins_loaded', static function () {
         if (!class_exists('\Refine\Refine')) {

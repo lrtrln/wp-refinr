@@ -5,7 +5,7 @@
  *
  * This class provides a set of optimization options for WordPress.
  *
- * @version 1.3.3
+ * @version 1.3.4
  */
 
 namespace Refine;
@@ -596,7 +596,7 @@ class Refine
     }
 
     /**
-     * Hit it! Runs eachs of the functions if enabled
+     * Run each enabled optimisation.
      *
      * @since 1.0
      * @return void
@@ -632,11 +632,11 @@ class Refine
     {
         unset($preempt, $args, $url);
 
-        return new WP_Error('http_request_failed', __('Request blocked by WP Optimize.'));
+        return new WP_Error('http_request_failed', __('Request blocked by Refine HTTP protection.'));
     }
 
     /**
-     * Defers all CSS using loadCSS
+     * Defers all CSS using loadCSS.
      *
      * @since 1.0
      * @return void
@@ -684,6 +684,7 @@ class Refine
             return;
         }
 
+        // Based on Filament Group loadCSS (MIT): https://github.com/filamentgroup/loadCSS
         $output = '<script>function loadCSS(a,b,c,d){"use strict";var e=window.document.createElement("link"),f=b||window.document.getElementsByTagName("script")[0],g=window.document.styleSheets;return e.rel="stylesheet",e.href=a,e.media="only x",d&&(e.onload=d),f.parentNode.insertBefore(e,f),e.onloadcssdefined=function(b){for(var c,d=0;d<g.length;d++)g[d].href&&g[d].href.indexOf(a)>-1&&(c=!0);c?b():setTimeout(function(){e.onloadcssdefined(b)})},e.onloadcssdefined(function(){e.media=c||"all"}),e}';
         foreach ($this->styles as $style) {
             if (isset($style->extra['conditional'])) {
@@ -709,7 +710,7 @@ class Refine
      */
     private function deferJS()
     {
-        // Defered JS breaks the customizer or the Gutenberg Editor, hence we skip it here
+        // Deferred JS breaks the customizer or the Gutenberg editor, so skip it here.
         if (is_customize_preview() || is_admin()) {
             return;
         }
@@ -736,14 +737,14 @@ class Refine
             update_option('default_comment_status', 'closed');
         }
 
-        // Closes plugins
+        // Close comments and pings.
         add_filter('comments_open', '__return_false', 20, 2);
         add_filter('pings_open', '__return_false', 20, 2);
 
         // Disables admin support for post types and menus
         add_action('admin_init', [$this, 'removeCommentsSupportFromPostTypes']);
 
-        // Removes menu in left dashboard meun
+        // Remove the comments menu from the left dashboard menu.
         add_action('admin_menu', [$this, 'removeCommentsMenu']);
 
         // Removes comment menu from admin bar
@@ -774,7 +775,7 @@ class Refine
     }
 
     /**
-     * Removes the Embed Javascript and References
+     * Removes the embed JavaScript and references.
      *
      * @since 1.0
      * @return void
@@ -802,7 +803,7 @@ class Refine
     }
 
     /**
-     * Disables the access to Rest API
+     * Disables access to the REST API.
      *
      * @since 1.0
      * @return void
@@ -885,11 +886,11 @@ class Refine
      */
     public function disableFeedsHook()
     {
-        wp_die('<p>' . __('Feed disabled by WP Optimize.') . '</p>');
+        wp_die('<p>' . __('Feed disabled by Refine.') . '</p>');
     }
 
     /**
-     * Removes the WP Heartbeat Api. Caution: this disables the autosave functionality
+     * Removes the WP Heartbeat API. Caution: this disables the autosave functionality.
      *
      * @since 1.0
      * @return void
@@ -962,10 +963,9 @@ class Refine
     }
 
     /**
-     * Removes the version hook on scripts and styles
+     * Removes the version hook on scripts and styles.
      *
      * @since 1.0
-     * @uses MT_WP_Optimize::no_scripts_styles_version_hook
      */
     private function disableVersionNumbers()
     {
@@ -975,10 +975,10 @@ class Refine
 
     /**
      * Removes version numbers from scripts and styles.
-     * The absence of version numbers increases the likelyhood of scripts and styles being cached.
+     * The absence of version numbers increases the likelihood of scripts and styles being cached.
      *
      * @since 1.0
-     * @param string @target_url The url of the script
+     * @param string $src The URL of the script or style.
      */
     public function disableVersionNumbersHook($src)
     {
@@ -1031,7 +1031,7 @@ class Refine
         add_filter('pre_option_enable_xmlrpc', '__return_zero');
 
         /**
-         * Unsets xmlrpc headers
+         * Unsets XML-RPC headers.
          *
          * @since 1.0
          * @param array $headers The array of wp headers
@@ -1039,7 +1039,7 @@ class Refine
         add_filter('wp_headers', [$this, 'removeXmlrpcPingbackHeader'], 10, 1);
 
         /**
-         * Unsets xmlr methods for pingbacks
+         * Unsets XML-RPC methods for pingbacks.
          *
          * @since 1.0
          * @param array $methods The array of xmlrpc methods
@@ -1174,7 +1174,7 @@ class Refine
     }
 
     /**
-     * Puts jquery inside the footer
+     * Puts jQuery in the footer.
      *
      * @since 1.0
      * @return void
